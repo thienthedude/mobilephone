@@ -1,24 +1,28 @@
-﻿namespace mobilephone
+﻿namespace mobilephone;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    public MainPage()
     {
-        int count = 0;
+        InitializeComponent();
+    }
 
-        public MainPage()
+    string? translatedNumber;
+
+    private void OnTranslate(object? sender, EventArgs e)
+    {
+        string enteredNumber = PhoneNumberText.Text;
+        translatedNumber = PhonewordTranslator.ToNumber(enteredNumber);
+
+        if (!string.IsNullOrEmpty(translatedNumber))
         {
-            InitializeComponent();
+            CallButton.IsEnabled = true;
+            CallButton.Text = "Call " + translatedNumber;
         }
-
-        private void OnCounterClicked(object? sender, EventArgs e)
+        else
         {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            CallButton.IsEnabled = false;
+            CallButton.Text = "Call";
         }
     }
 }
