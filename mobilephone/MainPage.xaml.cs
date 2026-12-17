@@ -25,4 +25,29 @@ public partial class MainPage : ContentPage
             CallButton.Text = "Call";
         }
     }
+
+    async void OnCall(object? sender, System.EventArgs e)
+    {
+        if (await this.DisplayAlertAsync(
+            "Dial a Number",
+            "Would you like to call " + translatedNumber + "?",
+            "Yes",
+            "No"))
+        {
+            try
+            {
+                if (PhoneDialer.Default.IsSupported && !string.IsNullOrWhiteSpace(translatedNumber))
+                    PhoneDialer.Default.Open(translatedNumber);
+            }
+            catch (ArgumentNullException)
+            {
+                await DisplayAlertAsync("Unable to dial", "Phone number was not valid.", "OK");
+            }
+            catch (Exception)
+            {
+                // Other error has occurred.
+                await DisplayAlertAsync("Unable to dial", "Phone dialing failed.", "OK");
+            }
+        }
+    }
 }
